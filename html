@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>govan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-column">
+            <div class="circle-image">
+                <img src="images/profile1/profile1.jpg" alt="Profile" />
+            </div>
+        </div>
+        <div class="content">
+            <h1>Hello</h1>
+            <h2>I'm Govan</h2>
+            <h3>Welcome</h3>
+            <p>
+                My passion for web page development stems from a strong desire to create clean, 
+                responsive, and user-friendly digital experiences. I love bringing ideas to life through code,
+                combining design and functionality using technologies like HTML, CSS, JavaScript, and React. 
+                Whether it's building from scratch or improving existing sites,
+                I’m driven by the challenge of crafting seamless interfaces that not only look great but perform well across all devices. 
+                Explore my work and see how I turn concepts into engaging web solutions.
+            </p>
+            <div class="rectangles">
+                <a class="rectangle" href="resume.html">Resume</a>
+                <a class="rectangle" href="projects.html">Projects</a>
+                <a class="rectangle" href="contact.html">Contacts</a>
+            </div>
+        </div>
+    </div>
+    <div class="comments-flex-container">
+        <div class="comment-input-section">
+            <h2>Leave a Comment</h2>
+            <div class="comment-input-row">
+                <textarea class="comment-box" id="comment-input" placeholder="Leave a comment..." required></textarea>
+                <button class="comment-submit" id="comment-submit">Submit</button>
+            </div>
+        </div>
+        <div class="comment-display-section">
+            <h2>Comments</h2>
+            <div id="comments-display"></div>
+        </div>
+    </div>
+    <script>
+        // Load and display comments from localStorage
+        function loadComments() {
+            const commentsDisplay = document.getElementById('comments-display');
+            const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+            commentsDisplay.innerHTML = '';
+            if (comments.length === 0) {
+                commentsDisplay.innerHTML = '<p>No comments yet.</p>';
+            } else {
+                comments.forEach((commentObj, idx) => {
+                // Support both old string and new object format
+                let text, likes;
+                if (typeof commentObj === 'string') {
+                    text = commentObj;
+                    likes = 0;
+                } else {
+                    text = commentObj.text;
+                    likes = commentObj.likes || 0;
+                }
+                // Create a wrapper for comment and love button
+                const commentWrapper = document.createElement('div');
+                commentWrapper.className = 'comment-wrapper';
+                // Comment container
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'single-comment';
+                // Comment text
+                const p = document.createElement('p');
+                p.textContent = text;
+                commentDiv.appendChild(p);
+                commentWrapper.appendChild(commentDiv);
+                // Love button container (outside the comment box)
+                const loveContainer = document.createElement('div');
+                loveContainer.className = 'love-container-outside';
+                // Love button
+                const loveBtn = document.createElement('button');
+                loveBtn.className = 'love-btn';
+                loveBtn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6c-1.5-1.7-4-1.7-5.5 0l-.8.9-.8-.9c-1.5-1.7-4-1.7-5.5 0-1.6 1.8-1.6 4.6 0 6.4l6.3 6.8 6.3-6.8c1.6-1.8 1.6-4.6 0-6.4z"/></svg>`;
+                loveBtn.onclick = function() {
+                    let comments = JSON.parse(localStorage.getItem('comments') || '[]');
+                    // Migrate if needed
+                    if (typeof comments[idx] === 'string') {
+                        comments[idx] = { text: comments[idx], likes: 1 };
+                    } else {
+                        comments[idx].likes = (comments[idx].likes || 0) + 1;
+                    }
+                    localStorage.setItem('comments', JSON.stringify(comments));
+                    loadComments();
+                };
+                loveContainer.appendChild(loveBtn);
+                // Like count
+                const likeCount = document.createElement('div');
+                likeCount.className = 'like-count';
+                likeCount.textContent = likes;
+                loveContainer.appendChild(likeCount);
+                commentWrapper.appendChild(loveContainer);
+                commentsDisplay.appendChild(commentWrapper);
+            });
+            }
+        }
+        // Handle comment submission
+        document.getElementById('comment-submit').addEventListener('click', function() {
+            const input = document.getElementById('comment-input');
+            const comment = input.value.trim();
+            if (comment) {
+                let comments = JSON.parse(localStorage.getItem('comments') || '[]');
+                comments.unshift({ text: comment, likes: 0 });
+                localStorage.setItem('comments', JSON.stringify(comments));
+                input.value = '';
+                loadComments();
+            }
+        });
+        // Initial load
+        loadComments();
+    </script>
+    <script src="script.js"></script>
+    <footer class="main-footer">
+        <div class="footer-contact">
+            <span>Phone: <a href="tel:+1234567890">+254 743 285668</a></span>
+            <span>Email: <a href="mailto:govan@email.com">govanochieng@gmail.com</a></span>
+        </div>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/govan" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/govan" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/govan" target="_blank" rel="noopener">Instagram</a>
+        </div>
+    </footer>
+</body>
+</html>
